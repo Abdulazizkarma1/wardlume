@@ -77,6 +77,29 @@ def setup_page(title: str):
             font-size: 0.8rem;
             padding-top: 20px;
         }
+
+        .wardlume-demo-sidebar {
+            background-color: #164E63;
+            color: #CCFBF1 !important;
+            border: 1px solid #2DD4BF;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .wardlume-demo-banner {
+            background-color: #FFF7ED;
+            color: #92400E;
+            border: 1px solid #FCD34D;
+            border-left: 4px solid #D97706;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -88,10 +111,19 @@ def setup_page(title: str):
         st.divider()
 
         if os.getenv("WARDLUME_MOCK") == "1":
-            st.info("Demonstration mode")
+            st.markdown(
+                """
+                <div class="wardlume-demo-sidebar">
+                    ● DEMONSTRATION MODE
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
 
         st.caption("10Alytics Global Data Hackathon 2026")
-        st.caption("SDG 12 — Responsible Consumption and Production")
+        st.caption(
+            "SDG 12 — Responsible Consumption and Production"
+        )
 
 
 def page_header(title: str, description: str):
@@ -99,20 +131,28 @@ def page_header(title: str, description: str):
     st.caption(description)
 
     if os.getenv("WARDLUME_MOCK") == "1":
-        st.info(
-            "Synthetic demonstration data. "
-            "Not actual healthcare performance findings."
+        st.markdown(
+            """
+            <div class="wardlume-demo-banner">
+                <strong>Demonstration Mode:</strong>
+                Synthetic demonstration data.
+                Displayed results are not actual
+                healthcare performance findings.
+            </div>
+            """,
+            unsafe_allow_html=True,
         )
 
 
 def footer():
     st.divider()
+
     st.markdown(
         """
         <div class="wardlume-footer">
-        WardLume · Healthcare Resilience &
-        Sustainable Resource Intelligence<br>
-        Better Care. Less Waste. Greater Resilience.
+            WardLume · Healthcare Resilience &amp;
+            Sustainable Resource Intelligence<br>
+            Better Care. Less Waste. Greater Resilience.
         </div>
         """,
         unsafe_allow_html=True,
