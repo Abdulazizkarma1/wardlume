@@ -143,7 +143,9 @@ def get_backtest():
             "panel_driver_trend": (last + years_ahead * driver_trend).clip(lower=0),
         }
         baseline_mae = mean_absolute_error(holdout[outcome], last)
-        split = f"train through {cutoff}; test {cutoff + 1}–{frame.year.max()}"
+        first_year, last_year = cutoff + 1, frame.year.max()
+        years = str(first_year) if first_year == last_year else f"{first_year}–{last_year}"
+        split = f"train through {cutoff}; test {years}"
         for name, predicted in predictions.items():
             mae = mean_absolute_error(holdout[outcome], predicted)
             rmse = mean_squared_error(holdout[outcome], predicted) ** 0.5
@@ -314,7 +316,7 @@ def run_simulation(country_id, levers):
         return float(np.clip(baseline["strain_index"] + shift * config["strain_wait_weight"]["value"], 0, 100))
 
     scenario = dict(wait_weeks=scenario_wait, strain_index=strain_for_wait(scenario_wait),
-                    bed_days_used=max(0, used * (1 + fraction)))
+                    bed_days_used=float(max(0, used * (1 + fraction))))
     delta = {key: scenario[key] - baseline[key] for key in baseline}
     freed = max(0, -delta["bed_days_used"])
     strain_range = [strain_for_wait(value) for value in wait_range]

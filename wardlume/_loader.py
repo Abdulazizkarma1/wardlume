@@ -67,6 +67,8 @@ def raw_tables(config):
     annual_metrics = metrics + WORKFORCE + ["strain_index", "workforce_pressure_index"]
     annual = quarter.groupby(["country_id", "year"], as_index=False)[annual_metrics].mean()
     annual = annual.merge(countries, on="country_id", validate="many_to_one")
+    annual_staff = WORKFORCE + ["workforce_pressure_index"]
+    quarter = quarter.rename(columns={name: f"{name}_annual" for name in annual_staff})
     return annual, quarter
 
 
@@ -77,6 +79,8 @@ def tables(config):
     if all(path.is_file() for path in paths):
         annual, quarter = (read_csv(path) for path in paths)
         quarter["year_quarter"] = quarter_key(quarter.year_quarter)
+        if "year" not in quarter:
+            quarter["year"] = quarter.year_quarter.str[:4].astype(int)
         return annual, quarter
     return raw_tables(config)
 
