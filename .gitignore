@@ -1,5 +1,11 @@
 data/raw/*
 !data/raw/.gitkeep
+!data/raw/country.csv
+!data/raw/date.csv
+!data/raw/fact_health_performance.csv
+!data/raw/health_system.csv
+!data/raw/workforce.csv
 __pycache__/
 .venv/
 .streamlit/secrets.toml
+!data/raw/SHA256SUMS.txt
