@@ -159,7 +159,9 @@ st.markdown(
 st.info(
     "Statistical associations do not establish causation. "
     "Coefficient interpretation depends on the model "
-    "specification and measurement units."
+    "specification and measurement units. "
+    "Coefficient magnitudes across different outcomes "
+    "or measurement units are not directly comparable."
 )
 
 

@@ -32,7 +32,7 @@ MOCK_MODE = os.getenv("WARDLUME_MOCK") == "1"
 DATA_NOTE = (
     "Synthetic demonstration data."
     if MOCK_MODE
-    else "Challenge dataset; see methodology."
+    else "Synthetic challenge dataset; see methodology."
 )
 
 try:

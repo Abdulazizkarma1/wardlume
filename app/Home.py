@@ -35,8 +35,8 @@ c3.metric("Years covered", "7")
 c4.metric("SDG focus", "12")
 
 st.caption(
-    "Planned challenge dataset coverage, "
-    "subject to final data validation."
+    "Synthetic challenge dataset scope: 2018-2024. "
+    "32 countries and 212 healthcare regions."
 )
 
 st.subheader("Intelligence modules")

@@ -25,11 +25,27 @@ def test_expected_page_count():
     PAGES,
     ids=[page.stem for page in PAGES],
 )
+@pytest.mark.parametrize(
+    "mock_mode", [True, False],
+    ids=["mock", "case"],
+)
 def test_page_renders_without_exception(
     page,
     monkeypatch,
+    mock_mode,
 ):
-    monkeypatch.setenv("WARDLUME_MOCK", "1")
+    if mock_mode:
+        monkeypatch.setenv("WARDLUME_MOCK", "1")
+    else:
+        if not (
+            ROOT / "data/raw/fact_health_performance.csv"
+        ).is_file():
+            pytest.skip("Challenge data unavailable")
+
+        monkeypatch.delenv(
+            "WARDLUME_MOCK", raising=False
+        )
+
 
     # Always initialise the real application entrypoint.
     app = AppTest.from_file(
@@ -60,3 +76,12 @@ def test_page_renders_without_exception(
     assert not errors, (
         f"{page.name} raised exceptions: {errors}"
     )
+
+    assert not app.error, [
+        str(error.value) for error in app.error
+    ]
+
+    assert any(
+        "Synthetic" in str(info.value)
+        for info in app.info
+    ), "Synthetic-data disclosure missing."

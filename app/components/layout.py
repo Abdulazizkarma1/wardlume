@@ -105,6 +105,18 @@ def setup_page(title: str):
         unsafe_allow_html=True,
     )
 
+    if os.getenv("WARDLUME_MOCK") == "1":
+        st.info(
+            "Synthetic demonstration data. "
+            "Illustrative software testing only."
+        )
+    else:
+        st.info(
+            "Synthetic challenge dataset (2018-2024). "
+            "Healthcare performance and workforce values "
+            "are simulated, not observed national outcomes."
+        )
+
     with st.sidebar:
         st.title("WardLume")
         st.caption("HEALTHCARE INTELLIGENCE")
@@ -152,7 +164,7 @@ def footer():
         <div class="wardlume-footer">
             WardLume · Healthcare Resilience &amp;
             Sustainable Resource Intelligence<br>
-            Better Care. Less Waste. Greater Resilience.
+            Better Care. Less Waste. Greater Resilience.<br>Synthetic data | Modelled estimates | Not for clinical or policy decisions.
         </div>
         """,
         unsafe_allow_html=True,
