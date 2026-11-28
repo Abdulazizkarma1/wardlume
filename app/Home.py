@@ -12,7 +12,9 @@ if str(ROOT) not in sys.path:
 
 import streamlit as st
 
-from components.layout import setup_page, footer
+from components.layout import (
+    setup_page, footer, mobile_disclosure, NAVIGATION
+)
 from wardlume.api import get_scorecard
 
 
@@ -29,10 +31,13 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.caption(
-    "10Alytics Global Data Hackathon 2026 | "
-    "Health Track | SDG 12"
-)
+mobile_disclosure()
+
+with st.container(key="wardlume_desktop_caption"):
+    st.caption(
+        "10Alytics Global Data Hackathon 2026 | "
+        "Health Track | SDG 12"
+    )
 
 st.subheader("Project scope")
 
@@ -44,10 +49,36 @@ with st.container(key="wardlume_scope_grid"):
     c3.metric("Years covered", "7")
     c4.metric("SDG focus", "12")
 
-st.caption(
-    "Synthetic challenge dataset scope: 2018-2024. "
-    "32 countries and 212 healthcare regions."
-)
+with st.container(key="wardlume_mobile_scope"):
+    st.markdown(
+        """
+        <div class="wardlume-mobile-kpis">
+            <div class="wardlume-mobile-kpi">
+                <div class="wardlume-mobile-kpi-label">Countries</div>
+                <div class="wardlume-mobile-kpi-value">32</div>
+            </div>
+            <div class="wardlume-mobile-kpi">
+                <div class="wardlume-mobile-kpi-label">Regions</div>
+                <div class="wardlume-mobile-kpi-value">212</div>
+            </div>
+            <div class="wardlume-mobile-kpi">
+                <div class="wardlume-mobile-kpi-label">Years</div>
+                <div class="wardlume-mobile-kpi-value">7</div>
+            </div>
+            <div class="wardlume-mobile-kpi">
+                <div class="wardlume-mobile-kpi-label">SDG focus</div>
+                <div class="wardlume-mobile-kpi-value">12</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+with st.container(key="wardlume_scope_caption"):
+    st.caption(
+        "Synthetic challenge dataset scope: 2018-2024. "
+        "32 countries and 212 healthcare regions."
+    )
 
 st.subheader("Intelligence modules")
 
@@ -95,6 +126,10 @@ with st.container(key="wardlume_modules"):
                 with st.container(border=True):
                     st.subheader(module[0])
                     st.write(module[1])
+
+with st.container(key="wardlume_mobile_modules"):
+    for path, label in NAVIGATION[1:]:
+        st.page_link(path, label=label)
 
 st.subheader("Healthcare resilience preview")
 

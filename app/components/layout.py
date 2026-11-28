@@ -5,6 +5,46 @@ import os
 import streamlit as st
 
 
+
+NAVIGATION = (('Home.py', 'Home'), ('pages/01_Resilience_Scorecard.py', 'Resilience Scorecard'), ('pages/02_Recovery_Drivers.py', 'Recovery Drivers'), ('pages/03_Stress_Test.py', 'Stress Test'), ('pages/04_Waste_and_Supply_Lens.py', 'Waste & Supply Lens'), ('pages/05_Resource_Simulator.py', 'Resource Simulator'), ('pages/06_Recommendations.py', 'Recommendations'), ('pages/07_Challenge_Evidence.py', 'Challenge Evidence'))
+
+
+def mobile_navigation():
+    with st.container(key="wardlume_mobile_menu"):
+        with st.expander("☰ Menu", expanded=False):
+            for path, label in NAVIGATION:
+                st.page_link(path, label=label)
+
+
+def data_disclosure():
+    if os.getenv("WARDLUME_MOCK") == "1":
+        st.info(
+            "Synthetic demonstration data. "
+            "Illustrative software testing only."
+        )
+    else:
+        st.info(
+            "Synthetic challenge dataset (2018-2024). "
+            "Healthcare performance and workforce values "
+            "are simulated, not observed national outcomes."
+        )
+
+
+def mobile_disclosure():
+    with st.container(key="wardlume_mobile_disclosure"):
+        if os.getenv("WARDLUME_MOCK") == "1":
+            st.info(
+                "Synthetic demonstration data. "
+                "Software testing only."
+            )
+        else:
+            st.info(
+                "Synthetic challenge data · 2018–2024. "
+                "Simulated performance and workforce values; "
+                "not observed national outcomes."
+            )
+
+
 def setup_page(title: str):
     st.set_page_config(
         page_title=f"{title} | WardLume",
@@ -196,22 +236,169 @@ def setup_page(title: str):
             }
         }
 
+
+        /* WardLume Mobile UI v2 */
+
+        .st-key-wardlume_mobile_menu,
+        .st-key-wardlume_mobile_modules,
+        .st-key-wardlume_mobile_disclosure,
+        .st-key-wardlume_mobile_scope {
+            display: none !important;
+        }
+
+        @media screen and (max-width: 767px) {
+
+            .stApp {
+                background: #F0F5FA;
+            }
+
+            .block-container {
+                padding: 3.5rem 1rem 2rem !important;
+            }
+
+            .st-key-wardlume_mobile_menu,
+            .st-key-wardlume_mobile_modules,
+            .st-key-wardlume_mobile_disclosure,
+            .st-key-wardlume_mobile_scope {
+                display: flex !important;
+            }
+
+            .st-key-wardlume_desktop_disclosure,
+            .st-key-wardlume_desktop_caption,
+            .st-key-wardlume_scope_caption,
+            .st-key-wardlume_scope_grid,
+            .st-key-wardlume_modules {
+                display: none !important;
+            }
+
+            .st-key-wardlume_mobile_menu details {
+                background: #DFE6EE !important;
+                border: none !important;
+                border-radius: 8px !important;
+            }
+
+            .st-key-wardlume_mobile_menu summary {
+                min-height: 44px;
+                font-weight: 700 !important;
+                color: #10263B !important;
+            }
+
+            .st-key-wardlume_mobile_menu a {
+                min-height: 44px;
+                border-radius: 6px;
+            }
+
+            .wardlume-hero {
+                background: #10545B !important;
+                padding: 18px !important;
+                margin: 0 !important;
+                border-radius: 14px !important;
+            }
+
+            .wardlume-hero h1 {
+                font-size: 2.2rem !important;
+                font-weight: 800 !important;
+                line-height: 1.15 !important;
+                margin: 0 0 8px !important;
+            }
+
+            .wardlume-hero p {
+                font-size: 0.85rem !important;
+                line-height: 1.45 !important;
+                margin: 5px 0 !important;
+            }
+
+            .wardlume-hero p:last-child {
+                font-size: 0.75rem !important;
+                margin-top: 10px !important;
+            }
+
+            .st-key-wardlume_mobile_disclosure
+            [data-testid="stAlert"] {
+                border-radius: 6px;
+            }
+
+            .st-key-wardlume_mobile_disclosure p {
+                font-size: 0.8rem !important;
+                line-height: 1.4 !important;
+            }
+
+            .block-container h2,
+            .block-container h3 {
+                font-size: 1.3rem !important;
+                font-weight: 700 !important;
+                line-height: 1.25 !important;
+            }
+
+            .wardlume-mobile-kpis {
+                display: grid;
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .wardlume-mobile-kpi {
+                background: #FFFFFF;
+                border: 1px solid #D5E0EB;
+                border-radius: 10px;
+                padding: 10px 14px;
+                min-width: 0;
+            }
+
+            .wardlume-mobile-kpi-label {
+                font-size: 0.85rem;
+                color: #10263B;
+                line-height: 1.3;
+            }
+
+            .wardlume-mobile-kpi-value {
+                font-size: 1.95rem;
+                color: #0F766E;
+                line-height: 1.2;
+                font-weight: 400;
+            }
+
+            .st-key-wardlume_mobile_modules
+            [data-testid="stPageLink"] a {
+                display: flex !important;
+                align-items: center;
+                box-sizing: border-box;
+                width: 100%;
+                min-height: 44px;
+                background: #FFFFFF;
+                border: 1px solid #D5E0EB;
+                border-radius: 8px;
+                padding: 8px 14px;
+                color: #10263B !important;
+                font-weight: 700 !important;
+            }
+
+            .st-key-wardlume_mobile_modules
+            [data-testid="stPageLink"] a::after {
+                content: "›";
+                color: #0F766E;
+                font-size: 1.2rem;
+                margin-left: auto;
+            }
+
+            .st-key-wardlume_mobile_modules
+            [data-testid="stVerticalBlock"] {
+                gap: 6px !important;
+            }
+        }
+
         </style>
         """,
         unsafe_allow_html=True,
     )
 
-    if os.getenv("WARDLUME_MOCK") == "1":
-        st.info(
-            "Synthetic demonstration data. "
-            "Illustrative software testing only."
-        )
+    mobile_navigation()
+
+    if title == "Overview":
+        with st.container(key="wardlume_desktop_disclosure"):
+            data_disclosure()
     else:
-        st.info(
-            "Synthetic challenge dataset (2018-2024). "
-            "Healthcare performance and workforce values "
-            "are simulated, not observed national outcomes."
-        )
+        data_disclosure()
 
     with st.sidebar:
         st.title("WardLume")
