@@ -1,0 +1,18 @@
+baseline_years:
+  value: [2018, 2019]
+  source: "Proposed pre-pandemic reference period for the 2018–2024 case series; pending team confirmation."
+acute_phase:
+  value: null
+  source: "Confirm against supplied pandemic_phase labels."
+icu_occupancy_threshold_pct:
+  value: 85.0
+  source: "Team brief placeholder; validate against the case data distribution."
+energy_kwh_per_bed_day:
+  value: null
+  source: "Pending modeller evidence and applicable system boundaries."
+water_m3_per_bed_day:
+  value: null
+  source: "Pending modeller evidence and applicable system boundaries."
+waste_kg_per_bed_day:
+  value: null
+  source: "Pending modeller evidence and applicable system boundaries."
