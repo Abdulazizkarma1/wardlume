@@ -232,3 +232,7 @@ Data Hackathon 2026.
 ---
 
 **WardLume — Better Care. Less Waste. Greater Resilience.**
+
+## Engineering Portfolio
+
+[View my engineering contributions and project architecture](PORTFOLIO.md)
