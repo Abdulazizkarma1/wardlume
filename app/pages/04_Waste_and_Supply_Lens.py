@@ -154,7 +154,7 @@ if not data["supply_stress_risk"].between(0, 100).all():
     st.stop()
 
 if not data["procurement_exposure_pct"].between(0, 100).all():
-    st.error("Procurement exposure must be between 0 and 100.")
+    st.error("Demand normalisation proxy must be between 0 and 100.")
     st.stop()
 
 for low, high in [
@@ -253,7 +253,7 @@ st.caption(
 
 
 # ---------------------------------------------------------
-# Avoidable bed-days
+# Peer-benchmark bed-day opportunities
 # ---------------------------------------------------------
 
 st.subheader("Potential hospital capacity inefficiencies")
@@ -275,7 +275,7 @@ bed_data["source"] = bed_data["source"].map({
 
 with st.container(border=True):
 
-    st.markdown("#### Modelled avoidable bed-days")
+    st.markdown("#### Peer-benchmark bed-day opportunity")
 
     bed_chart = (
         alt.Chart(bed_data)
@@ -285,7 +285,7 @@ with st.container(border=True):
         .encode(
             x=alt.X(
                 "bed_days:Q",
-                title="Modelled avoidable bed-days",
+                title="Peer-benchmark bed-day opportunity",
                 scale=alt.Scale(zero=True),
             ),
             y=alt.Y(
@@ -332,7 +332,7 @@ with st.container(border=True):
     )
 
     st.caption(
-        "Modelled estimates of potentially avoidable "
+        "Modelled estimates of peer-benchmark opportunity "
         "hospital bed-days, separated by source."
     )
 
@@ -369,13 +369,13 @@ with supply_col:
 with procurement_col:
     with st.container(border=True):
 
-        st.markdown("#### Procurement exposure")
+        st.markdown("#### Demand normalisation proxy")
 
         st.altair_chart(
             ranking_chart(
                 filtered,
                 "procurement_exposure_pct",
-                "Procurement exposure (%)",
+                "Demand normalisation proxy (%)",
                 NAVY,
             ),
             width="stretch",
@@ -383,7 +383,7 @@ with procurement_col:
         )
 
         st.caption(
-            "Modelled procurement exposure. "
+            "Modelled demand normalisation proxy. "
             "This is not a measured procurement loss."
         )
 
@@ -586,7 +586,7 @@ table = table.rename(columns={
     "avoidable_bed_days_los": "LOS bed-days",
     "avoidable_bed_days_readmit": "Readmission bed-days",
     "supply_stress_risk": "Supply stress",
-    "procurement_exposure_pct": "Procurement exposure (%)",
+    "procurement_exposure_pct": "Demand normalisation proxy (%)",
 })
 
 st.dataframe(
@@ -638,9 +638,9 @@ st.info(
 )
 
 st.info(
-    f"**Procurement exposure:** "
+    f"**Demand normalisation proxy:** "
     f"{highest_procurement['country_name']} records "
-    f"the highest modelled procurement exposure "
+    f"the highest modelled demand normalisation proxy "
     f"({highest_procurement['procurement_exposure_pct']:.1f}%)."
 )
 
@@ -716,10 +716,10 @@ with st.expander("Methodology and limitations"):
         """
         - Analytical outputs are obtained through
           the WardLume backend API.
-        - Avoidable bed-days are modelled estimates.
+        - Peer-benchmark bed-day opportunities are modelled estimates.
         - Length-of-stay and readmission estimates may overlap.
         - Supply stress is expressed on a 0–100 scale.
-        - Procurement exposure does not represent actual losses.
+        - Demand normalisation proxy does not represent actual losses.
         - Environmental estimates depend on conversion
           factors and applicable system boundaries.
         - Resource ranges are not confidence intervals.
@@ -737,5 +737,7 @@ if MOCK_MODE:
         "must not be used for actual healthcare policy "
         "or operational decisions."
     )
+
+st.caption('Bed-day opportunities are peer-benchmark estimates, not clinically validated avoidable admissions. ICU occupancy is used as a proxy for general bed occupancy. The demand normalisation proxy measures post-acute ICU occupancy relative to its acute-phase peak, not purchasing losses or inventory waste. Environmental conversion factors are unverified illustrative assumptions. Resource ranges allow for overlap between bed-day opportunity estimates.')
 
 footer()

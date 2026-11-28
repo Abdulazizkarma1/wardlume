@@ -449,7 +449,7 @@ if resource is not None:
             area="Length-of-stay efficiency",
             priority="Medium",
             evidence=(
-                f"{los_days:,.1f} potentially avoidable "
+                f"{los_days:,.1f} peer-benchmark opportunity "
                 "bed-days — modelled estimate."
             ),
             action=(
@@ -473,7 +473,7 @@ if resource is not None:
             area="Readmission prevention",
             priority="Medium",
             evidence=(
-                f"{readmit_days:,.1f} potentially avoidable "
+                f"{readmit_days:,.1f} peer-benchmark opportunity "
                 "readmission-related bed-days — modelled estimate."
             ),
             action=(
@@ -523,11 +523,11 @@ if resource is not None:
             area="Sustainable procurement",
             priority="Review",
             evidence=(
-                f"Procurement exposure: {procurement:.1f}% "
+                f"Demand normalisation proxy: {procurement:.1f}% "
                 "— modelled estimate, not measured loss."
             ),
             action=(
-                "Investigate procurement exposure, supplier "
+                "Investigate demand normalisation proxy, supplier "
                 "performance, inventory expiry and sustainable "
                 "purchasing opportunities."
             ),
@@ -535,7 +535,7 @@ if resource is not None:
                 "Potential improvement in procurement "
                 "accountability and resource efficiency."
             ),
-            monitoring="Procurement exposure and inventory waste",
+            monitoring="Demand normalisation proxy and inventory waste",
             sdg="12.7",
             owner="Procurement leadership",
             horizon="90–365 days",
@@ -845,7 +845,7 @@ with s2:
         st.markdown("**SDG Target 12.5**")
 
         st.write(
-            "Investigate potentially avoidable resource "
+            "Investigate peer-benchmark opportunity resource "
             "consumption and waste generation."
         )
 
@@ -922,11 +922,11 @@ with st.expander("Recommendation methodology and limitations"):
           15 percentage points: preparedness review.
         - Not recovered: high-priority recovery review.
         - Partial recovery: medium-priority recovery review.
-        - Positive modelled avoidable bed-days:
+        - Positive modelled peer-benchmark bed-day opportunity:
           operational efficiency review.
         - Supply stress uses the same illustrative
           50 and 70 screening thresholds.
-        - Positive procurement exposure:
+        - Positive demand normalisation proxy:
           further investigation.
 
         **Limitations**
@@ -953,5 +953,7 @@ if MOCK_MODE:
         "must not be used for actual healthcare policy "
         "or operational decisions."
     )
+
+st.caption('Recommendations are evidence-informed screening suggestions based on synthetic data. Peer-benchmark opportunities and demand normalisation indicators require validation against local clinical, procurement and operational evidence.')
 
 footer()

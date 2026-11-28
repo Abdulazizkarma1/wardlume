@@ -91,6 +91,48 @@ try:
     scorecard = get_scorecard()
 
     if not scorecard.empty:
+        st.subheader("Executive intelligence summary")
+
+        total = scorecard["country_id"].nunique()
+
+        recovered = int(
+            scorecard["recovery_status"].eq("Recovered").sum()
+        )
+
+        partial = int(
+            scorecard["recovery_status"].eq("Partial").sum()
+        )
+
+        highest = scorecard.loc[
+            scorecard["strain_index_latest"].idxmax()
+        ]
+
+        average = scorecard["strain_index_latest"].mean()
+
+        e1, e2, e3, e4 = st.columns(4)
+
+        e1.metric("Fully recovered", f"{recovered}/{total}")
+        e2.metric("Partially recovered", f"{partial}/{total}")
+        e3.metric("Mean strain index", f"{average:.1f}/100")
+        e4.metric(
+            "Highest strain",
+            str(highest["country_name"])
+        )
+
+        st.info(
+            "Headline recommendation: prioritise systems with "
+            "persistent strain for targeted capacity and resource "
+            "efficiency assessment, while protecting clinical safety."
+        )
+
+        st.caption(
+            "Findings are calculated from the active synthetic "
+            "dataset. Recovery classifications depend on "
+            "WardLume's illustrative modelling thresholds."
+        )
+
+        st.subheader("Country-level evidence")
+
         st.dataframe(
             scorecard,
             hide_index=True,

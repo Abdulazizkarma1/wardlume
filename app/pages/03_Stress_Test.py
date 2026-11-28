@@ -653,4 +653,6 @@ if MOCK_MODE:
         "or operational decisions."
     )
 
+st.caption('The model uses a maximum recovery horizon of 40 quarters. A result at this limit is capped and must not be interpreted as a confirmed recovery date. The ICU threshold is illustrative.')
+
 footer()

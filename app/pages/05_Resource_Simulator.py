@@ -404,7 +404,7 @@ METRICS = {
         "unit": "index points",
     },
     "bed_days_used": {
-        "label": "Bed-days used",
+        "label": "Estimated occupied bed-days",
         "unit": "bed-days",
     },
 }
@@ -505,7 +505,7 @@ m2.metric(
 )
 
 m3.metric(
-    "Scenario bed-days used",
+    "Scenario occupied bed-days",
     f"{scenario['bed_days_used']:,.1f}",
     delta=f"{delta['bed_days_used']:+,.1f}",
     delta_color="off",
@@ -1022,5 +1022,7 @@ if MOCK_MODE:
         "or operational decisions."
     )
 
+
+st.caption('Scenario results are hypothetical. Estimated occupied bed-days use ICU occupancy as a proxy. Intervention limits are illustrative modelling constraints, not clinical standards. Environmental conversion factors are unverified assumptions. Resource estimates are not realised savings.')
 
 footer()
