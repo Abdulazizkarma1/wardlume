@@ -1,15 +1,122 @@
-"""WardLume starter page."""
 
-import os
+"""WardLume healthcare intelligence homepage."""
 
 import streamlit as st
 
+from components.layout import setup_page, footer
 from wardlume.api import get_scorecard
 
-st.set_page_config(page_title="WardLume")
-st.title("WardLume")
+
+setup_page("Overview")
+
+st.markdown(
+    """
+    <div class="wardlume-hero">
+        <h1>WardLume</h1>
+        <p>Healthcare Resilience & Sustainable Resource Intelligence</p>
+        <p>Better Care. Less Waste. Greater Resilience.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.caption(
+    "10Alytics Global Data Hackathon 2026 | "
+    "Health Track | SDG 12"
+)
+
+st.subheader("Project scope")
+
+c1, c2, c3, c4 = st.columns(4)
+
+c1.metric("Countries", "32")
+c2.metric("Healthcare regions", "212")
+c3.metric("Years covered", "7")
+c4.metric("SDG focus", "12")
+
+st.caption(
+    "Planned challenge dataset coverage, "
+    "subject to final data validation."
+)
+
+st.subheader("Intelligence modules")
+
+modules = [
+    (
+        "Resilience Scorecard",
+        "Compare healthcare capacity, system strain "
+        "and recovery performance.",
+    ),
+    (
+        "Recovery Drivers",
+        "Explore factors associated with "
+        "healthcare system recovery.",
+    ),
+    (
+        "Stress Test",
+        "Explore healthcare resilience under "
+        "hypothetical future shocks.",
+    ),
+    (
+        "Waste & Supply Lens",
+        "Assess resource efficiency, supply pressure "
+        "and modelled environmental impacts.",
+    ),
+    (
+        "Resource Simulator",
+        "Explore potential operational interventions "
+        "and resource savings.",
+    ),
+    (
+        "Recommendations",
+        "Translate analytical insights into "
+        "prioritised decision-support recommendations.",
+    ),
+]
+
+for start in range(0, len(modules), 3):
+    columns = st.columns(3)
+
+    for column, module in zip(
+        columns, modules[start:start + 3]
+    ):
+        with column:
+            with st.container(border=True):
+                st.subheader(module[0])
+                st.write(module[1])
+
+st.subheader("Healthcare resilience preview")
+
+try:
+    scorecard = get_scorecard()
+
+    if not scorecard.empty:
+        st.dataframe(
+            scorecard,
+            hide_index=True,
+            use_container_width=True,
+        )
+    else:
+        st.info("Scorecard data is not yet available.")
+
+except (NotImplementedError, FileNotFoundError):
+    st.info("The analytical backend is under development.")
+
+import os
+
 if os.getenv("WARDLUME_MOCK") == "1":
-    st.caption("Synthetic country scorecard")
-    st.dataframe(get_scorecard(), hide_index=True)
-else:
-    st.info("Launch with WARDLUME_MOCK=1 to preview the synthetic scorecard.")
+    st.warning(
+        "Synthetic demonstration data. "
+        "Displayed results are not actual healthcare findings."
+    )
+
+st.subheader("Our mission")
+
+st.write(
+    "WardLume helps healthcare decision-makers understand "
+    "system performance, explore operational risks, "
+    "identify potential resource inefficiencies and "
+    "evaluate sustainable interventions."
+)
+
+footer()
