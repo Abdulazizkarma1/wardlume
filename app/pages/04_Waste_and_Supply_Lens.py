@@ -111,7 +111,14 @@ metadata = scorecard[
 ].copy()
 
 try:
-    data = waste.merge(
+    # Use the scorecard as the canonical source of country metadata.
+    # Avoid duplicate metadata columns across API contract versions.
+    waste_metrics = waste.drop(
+        columns=["country_name", "income_group"],
+        errors="ignore",
+    )
+
+    data = waste_metrics.merge(
         metadata,
         on="country_id",
         how="inner",

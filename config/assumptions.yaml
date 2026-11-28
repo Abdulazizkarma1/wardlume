@@ -1,18 +1,28 @@
-baseline_years:
-  value: [2018, 2019]
-  source: "Proposed pre-pandemic reference period for the 2018–2024 case series; pending team confirmation."
-acute_phase:
-  value: null
-  source: "Confirm against supplied pandemic_phase labels."
-icu_occupancy_threshold_pct:
-  value: 85.0
-  source: "Team brief placeholder; validate against the case data distribution."
-energy_kwh_per_bed_day:
-  value: null
-  source: "Pending modeller evidence and applicable system boundaries."
-water_m3_per_bed_day:
-  value: null
-  source: "Pending modeller evidence and applicable system boundaries."
-waste_kg_per_bed_day:
-  value: null
-  source: "Pending modeller evidence and applicable system boundaries."
+baseline_period: {start: '2018Q1', end: '2020Q1', source: 'Synthetic case calendar'}
+acute_period: {start: '2020Q2', end: '2021Q3', source: 'Synthetic case calendar'}
+latest_year: {value: 2024, source: 'Synthetic case calendar'}
+post_year_start: {value: 2023, source: 'Synthetic case calendar'}
+backtest_cutoffs: {value: [2022, 2023], source: 'Team brief'}
+strain_threshold_icu_pct:
+  value: 85
+  source: 'Placeholder from team brief. See distribution in model notes.'
+recovery_thresholds:
+  recovered_wait_pct: 5
+  recovered_ed_gap_pts: 3
+  partial_wait_pct: 25
+  source: 'Provisional team brief policy bands'
+recovery_horizon_quarters: {value: 40, source: 'Model reporting cap; cap means unresolved within horizon'}
+confidence_alpha: {value: 0.05, source: '95% reporting level'}
+strain_wait_weight: {value: 0.3333333333333333, source: 'Equal component weights; one point per percentage-point wait deviation before weighting'}
+peer_quantile: {value: 0.25, source: 'Best-quartile peer benchmark'}
+days_per_year: {value: 365, source: 'Annual approximation specified in brief'}
+occupancy_proxy: {value: icu_occupancy_pct, source: 'Synthetic case has no general-bed occupancy'}
+supply_stress_weights:
+  icu: 0.4
+  respiratory: 0.4
+  low_spend: 0.2
+  source: 'Illustrative weights for within-income peer percentiles'
+conversion_factors:
+  energy_kwh: {low: 1, high: 3, unit: 'kWh per bed-day', source: 'TODO: cite', verified: false}
+  water_m3: {low: 0.05, high: 0.2, unit: 'm³ per bed-day', source: 'TODO: cite', verified: false}
+  waste_kg: {low: 0.1, high: 0.5, unit: 'kg clinical waste per bed-day', source: 'TODO: cite', verified: false}

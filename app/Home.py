@@ -94,7 +94,7 @@ try:
         st.dataframe(
             scorecard,
             hide_index=True,
-            use_container_width=True,
+            width="stretch",
         )
     else:
         st.info("Scorecard data is not yet available.")
