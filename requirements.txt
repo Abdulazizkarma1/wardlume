@@ -1,3 +1,7 @@
 pandas>=2.0,<4
 PyYAML>=6,<7
 streamlit>=1.40,<2
+numpy
+statsmodels
+scikit-learn
+pytest
