@@ -219,5 +219,3 @@ def test_recorded_cancer_comparison(evidence):
     assert frame.loc[2024, "High income"] > (
         frame.loc[2018, "High income"]
     )
-
-
