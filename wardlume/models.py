@@ -229,6 +229,20 @@ def _resource_ranges(bed_days, config):
     }
 
 
+def _overlap_resource_ranges(los, readmit, used, config):
+    """Illustrative resource bounds under unknown overlap."""
+    lower = np.minimum(np.maximum(los, readmit), used)
+    upper = np.minimum(los + readmit, used)
+
+    return {
+        key: (
+            lower * factor["low"],
+            upper * factor["high"],
+        )
+        for key, factor in config["conversion_factors"].items()
+    }
+
+
 def _placeholder_caveat(config):
     if any(not factor["verified"] for factor in config["conversion_factors"].values()):
         return ["conversion factors are unverified placeholders"]
@@ -269,11 +283,18 @@ def get_waste_lens(country_id=None):
         supply_stress_risk=score, procurement_exposure_pct=exposure,
         label="modelled estimate",
     )
-    ranges = _resource_ranges((los + readmit).clip(upper=used), config)
+    ranges = _overlap_resource_ranges(los, readmit, used, config)
     for key, (low, high) in ranges.items():
         result[f"{key}_low"] = low
         result[f"{key}_high"] = high
-    result.attrs["caveats"] = ["synthetic data", "modelled estimate", *_placeholder_caveat(config)]
+    result.attrs["caveats"] = [
+        "synthetic data",
+        "modelled estimate",
+        "ICU occupancy is a proxy for general bed occupancy",
+        "peer benchmark gaps are not clinically validated savings",
+        "resource ranges include overlap and conversion-factor sensitivity",
+        *_placeholder_caveat(config),
+    ]
     if country_id is not None:
         result = result.loc[result.index == country_id]
     return result.reset_index()[WASTE]

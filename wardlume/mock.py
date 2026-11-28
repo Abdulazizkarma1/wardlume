@@ -3,7 +3,7 @@
 import pandas as pd
 
 from .api import SimulationResult
-from .models import _placeholder_caveat, _resource_ranges
+from .models import _placeholder_caveat, _resource_ranges, _overlap_resource_ranges
 from ._loader import assumptions
 
 _COUNTRIES = (
@@ -55,7 +55,7 @@ def get_waste_lens(country_id=None):
         avoidable_bed_days_los=100.0, avoidable_bed_days_readmit=20.0,
         supply_stress_risk=60.0, procurement_exposure_pct=15.0,
     )
-    for key, (low, high) in _resource_ranges(120.0, config).items():
+    for key, (low, high) in _overlap_resource_ranges(100.0, 20.0, 1000.0, config).items():
         frame[f"{key}_low"] = low
         frame[f"{key}_high"] = high
     frame["label"] = "modelled estimate"
