@@ -300,6 +300,14 @@ def get_waste_lens(country_id=None):
     return result.reset_index()[WASTE]
 
 
+def _bounded_bed_days(used, fraction, capacity):
+    """Constrain occupied bed-days and report excess demand."""
+    requested = used * (1 + fraction)
+    occupied = float(np.clip(requested, 0, capacity))
+    excess = float(max(0, requested - capacity))
+    return occupied, excess
+
+
 def run_simulation(country_id, levers):
     """Apply wait associations and signed length-of-stay/readmission adjustments."""
     from .api import SimulationResult
@@ -308,7 +316,14 @@ def run_simulation(country_id, levers):
     annual, quarter = loader.tables(config)
     latest = _latest(annual, config)
     row = latest.loc[country_id]
-    los = max(0, row.avg_length_of_stay_days + levers["los_days_delta"])
+    minimum_los = min(
+        row.avg_length_of_stay_days,
+        config["minimum_los_days"]["value"],
+    )
+    los = max(
+        minimum_los,
+        row.avg_length_of_stay_days + levers["los_days_delta"],
+    )
     readmit = float(np.clip(row.readmission_30d_pct + levers["readmission_pts_delta"], 0, 100))
     changes = pd.Series({
         "nurses_per_1000": row.nurses_per_1000 * max(-1, levers["nurses_pct"] / 100),
@@ -325,6 +340,12 @@ def run_simulation(country_id, levers):
         for bound in (contributions.min(axis=1).sum(), contributions.max(axis=1).sum())
     ]
     used = float(_bed_days(latest, config).loc[country_id])
+
+    capacity = float(
+        row.beds_per_1000
+        * loader.population_thousands().loc[country_id]
+        * config["days_per_year"]["value"]
+    )
     fraction = ((los - row.avg_length_of_stay_days) / row.avg_length_of_stay_days
                 + (readmit - row.readmission_30d_pct) / 100)
     baseline = dict(wait_weeks=float(row.elective_wait_weeks), strain_index=float(row.strain_index),
@@ -336,8 +357,15 @@ def run_simulation(country_id, levers):
         shift = (wait - baseline["wait_weeks"]) / reference_wait * 100
         return float(np.clip(baseline["strain_index"] + shift * config["strain_wait_weight"]["value"], 0, 100))
 
-    scenario = dict(wait_weeks=scenario_wait, strain_index=strain_for_wait(scenario_wait),
-                    bed_days_used=float(max(0, used * (1 + fraction))))
+    occupied, excess = _bounded_bed_days(
+        used, fraction, capacity
+    )
+
+    scenario = dict(
+        wait_weeks=scenario_wait,
+        strain_index=strain_for_wait(scenario_wait),
+        bed_days_used=occupied,
+    )
     delta = {key: scenario[key] - baseline[key] for key in baseline}
     freed = max(0, -delta["bed_days_used"])
     strain_range = [strain_for_wait(value) for value in wait_range]
@@ -347,5 +375,19 @@ def run_simulation(country_id, levers):
         f"Coefficient-bound sensitivity: wait {wait_range[0]:.2f}–{wait_range[1]:.2f} weeks; "
         f"strain {strain_range[0]:.2f}–{strain_range[1]:.2f} points. These are not prediction intervals.",
     ]
+    caveats.extend([
+        "ICU occupancy is a proxy for general bed occupancy",
+        "Length-of-stay and readmission effects use an additive approximation and may overlap",
+        "Intervention limits are illustrative, not clinically validated",
+        "Resource reductions are hypothetical, not realised savings",
+    ])
+
+    if excess > 0:
+        caveats.append(
+            f"Capacity constraint activated: {excess:,.0f} "
+            "modelled bed-days above available capacity; "
+            "this may indicate unmet demand."
+        )
+
     return SimulationResult(country_id, levers, baseline, scenario, delta, freed,
                             _resource_ranges(freed, config), caveats)

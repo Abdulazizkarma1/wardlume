@@ -26,3 +26,14 @@ conversion_factors:
   energy_kwh: {low: 1, high: 3, unit: 'kWh per bed-day', source: 'TODO: cite', verified: false}
   water_m3: {low: 0.05, high: 0.2, unit: 'm³ per bed-day', source: 'TODO: cite', verified: false}
   waste_kg: {low: 0.1, high: 0.5, unit: 'kg clinical waste per bed-day', source: 'TODO: cite', verified: false}
+
+simulation_lever_bounds:
+  nurses_pct: {min: -20, max: 30}
+  doctors_pct: {min: -20, max: 30}
+  los_days_delta: {min: -2, max: 2}
+  readmission_pts_delta: {min: -5, max: 5}
+  spend_pct: {min: -20, max: 30}
+
+minimum_los_days:
+  value: 1.0
+  source: 'Illustrative modelling floor, not a clinical standard'

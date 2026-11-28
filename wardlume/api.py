@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import pandas as pd
 
 from . import models
+from . import _loader as loader
 from .models import LEVER_KEYS
 
 
@@ -60,6 +61,17 @@ def run_simulation(country_id: int, levers: dict) -> SimulationResult:
         raise ValueError("Simulation levers must be finite.")
     if values["spend_pct"] <= -100:
         raise ValueError("spend_pct must leave positive spending.")
+    bounds = loader.assumptions()["simulation_lever_bounds"]
+
+    for key, value in values.items():
+        lower = bounds[key]["min"]
+        upper = bounds[key]["max"]
+
+        if not lower <= value <= upper:
+            raise ValueError(
+                f"{key} must be between {lower} and {upper}."
+            )
+
     return _backend().run_simulation(country_id, values)
 
 
