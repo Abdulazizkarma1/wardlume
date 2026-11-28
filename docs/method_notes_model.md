@@ -33,14 +33,40 @@ Units are weeks. The panel beats persistence in both splits but loses to the nai
 
 ## Waste and scenario estimates
 
-**Modelled estimate.** Estimated annual bed-days used equal beds per 1,000 × population in thousands × 365 × ICU occupancy fraction. ICU occupancy is a rough proxy for all-bed occupancy. LOS bed-day exposure is the positive gap from the within-income 25th percentile divided by the country's current average stay, multiplied by estimated bed-days used. Readmission exposure is the positive percentage-point gap from the corresponding peer benchmark, divided by 100 and multiplied by the same bed-days. The combined resource calculation caps the sum at bed-days used. The two exposures may overlap.
+**Modelled estimate.** Estimated annual bed-days used equal beds per 1,000 × population in thousands × 365 × ICU occupancy fraction. ICU occupancy is a rough proxy for all-bed occupancy. LOS bed-day exposure is the positive gap from the within-income 25th percentile divided by the country's current average stay, multiplied by estimated bed-days used. Readmission exposure is the positive percentage-point gap from the corresponding peer benchmark, divided by 100 and multiplied by the same bed-days. The two peer-benchmark exposures may overlap. The lower combined opportunity is the larger individual exposure, capped at estimated occupied bed-days. The upper opportunity is their sum, also capped at estimated occupied bed-days. Environmental ranges apply the lower conversion factor to the lower opportunity and the upper factor to the upper opportunity. These are illustrative bounds, not confidence intervals or clinically validated avoidable bed-days.
 
-Supply risk is a weighted mean of within-income percentile ranks for acute peak ICU and respiratory rises over baseline and lower 2024 spending. Procurement exposure assumes resources sized to acute peak ICU and measures the share unused at mean 2023–2024 occupancy, floored at zero. It is a scenario proxy. The case records no purchases, stock, water, energy or clinical waste.
+Supply risk is a weighted mean of within-income percentile ranks for acute peak ICU and respiratory rises over baseline and lower 2024 spending. The demand normalisation proxy compares mean 2023–2024 ICU occupancy with acute peak occupancy. It measures the relative decline, floored at zero. It does not measure actual procurement losses. It is a scenario proxy. The case records no purchases, stock, water, energy or clinical waste.
 
-The simulator changes the wait prediction using staffing density, log spending and LOS changes with the fitted wait coefficients. The wait change shifts the wait component of strain while other components stay fixed. Readmission has no fitted wait coefficient and changes bed-days only. Apply signed LOS and readmission adjustments with the same denominators as above and floor bed-days at zero. Report sensitivity to the individual coefficient endpoints for wait and strain in the caveats. These bounds ignore covariance and do not constitute a joint confidence interval or a prediction interval.
+The simulator changes the wait prediction using staffing density, log spending and LOS changes with the fitted wait coefficients. The wait change shifts the wait component of strain while other components stay fixed. Readmission has no fitted wait coefficient and changes bed-days only. Apply signed LOS and readmission adjustments with the same denominators as above. Scenario occupied bed-days are bounded between zero and estimated annual bed capacity. Excess modelled demand is disclosed when capacity is exceeded. The simulator enforces configured lever limits and an illustrative minimum LOS floor. LOS and readmission adjustments may overlap. Report sensitivity to the individual coefficient endpoints for wait and strain in the caveats. These bounds ignore covariance and do not constitute a joint confidence interval or a prediction interval.
 
 All three conversion factors are **unverified placeholders**. Available facility averages do not establish marginal resource savings from one fewer occupied bed-day. Source applicable marginal energy, water and clinical waste factors before using or highlighting those ranges. The Waste Lens exposes this caveat in DataFrame `attrs["caveats"]` so the column contract stays fixed. The simulation exposes it in `caveats`.
 
 ## Running locally
 
-Install requirements, put the five supplied CSVs in `data/raw/`, then run `python -m pytest -q` from the repository root. The supplied CSVs are kept out of the public PR pending the source licence. Set `WARDLUME_MOCK=1` to exercise the interface without the case files. The mock fixtures serve interface development.
+Install requirements, put the five supplied CSVs in `data/raw/`, then run `python -m pytest -q` from the repository root. The supplied synthetic CSVs are included in the repository following organiser permission as confirmed by the project team. Set `WARDLUME_MOCK=1` to exercise the interface without the case files. The mock fixtures serve interface development.
+
+
+## Official challenge evidence
+
+The Challenge Evidence module provides sixteen
+descriptive evidence tables covering pandemic shock,
+elective backlog, healthcare spending, workforce
+strain and disease trends.
+
+International comparisons use equal-country means
+after regional population-weighted aggregation.
+The EU comparison represents the ten sampled EU
+countries rather than the entire European Union.
+
+Elective waiting-time change bands are illustrative
+descriptive groups, not statistically fitted clusters.
+
+Vacancy and burnout correlations use 1,484 repeated
+regional survey observations. Pooled correlations
+do not establish causal effects.
+
+WHO regional comparisons represent sampled countries.
+Recorded cancer incidence is not age-standardised
+and may reflect differences in diagnosis and reporting.
+
+All findings describe the synthetic challenge case.
