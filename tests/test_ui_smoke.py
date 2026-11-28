@@ -17,7 +17,7 @@ PAGES = [
 
 
 def test_expected_page_count():
-    assert len(PAGES) == 7
+    assert len(PAGES) == 8
 
 
 @pytest.mark.parametrize(
