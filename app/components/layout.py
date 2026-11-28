@@ -100,6 +100,102 @@ def setup_page(title: str):
             font-size: 0.85rem;
             font-weight: 500;
         }
+        
+        /* WardLume responsive mobile layout */
+        @media screen and (max-width: 767px) {
+
+            .block-container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+                padding-top: 1rem !important;
+                padding-bottom: 2rem !important;
+            }
+
+            .wardlume-hero {
+                padding: 20px !important;
+                border-radius: 12px;
+                margin-bottom: 12px;
+            }
+
+            .wardlume-hero h1 {
+                font-size: 1.9rem !important;
+                line-height: 1.2;
+                padding: 0 !important;
+                margin: 0 0 12px !important;
+            }
+
+            .wardlume-hero p {
+                font-size: 0.95rem !important;
+                line-height: 1.5;
+                margin: 8px 0 !important;
+            }
+
+            [data-testid="stAlert"] p {
+                font-size: 0.85rem !important;
+                line-height: 1.45;
+            }
+
+            [data-testid="stMetric"] {
+                padding: 12px !important;
+                border-radius: 10px;
+                min-width: 0;
+            }
+
+            [data-testid="stMetricValue"] {
+                font-size: 1.6rem !important;
+            }
+
+            [data-testid="stMetricLabel"] p {
+                font-size: 0.78rem !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere;
+            }
+
+            .st-key-wardlume_scope_grid
+            [data-testid="stHorizontalBlock"],
+            .st-key-wardlume_summary_grid
+            [data-testid="stHorizontalBlock"] {
+                display: grid !important;
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+                gap: 10px !important;
+            }
+
+            .st-key-wardlume_scope_grid
+            [data-testid="stColumn"],
+            .st-key-wardlume_summary_grid
+            [data-testid="stColumn"] {
+                width: 100% !important;
+                min-width: 0 !important;
+                flex: none !important;
+            }
+
+            .st-key-wardlume_modules
+            [data-testid="stVerticalBlockBorderWrapper"] {
+                padding: 12px !important;
+            }
+
+            .st-key-wardlume_modules h3 {
+                font-size: 1.05rem !important;
+            }
+
+            .st-key-wardlume_modules p {
+                font-size: 0.85rem !important;
+                line-height: 1.5;
+            }
+
+            [data-testid="stDataFrame"],
+            [data-testid="stVegaLiteChart"],
+            [data-testid="stPlotlyChart"] {
+                max-width: 100% !important;
+            }
+
+            .wardlume-footer {
+                font-size: 0.75rem;
+                line-height: 1.5;
+            }
+        }
+
         </style>
         """,
         unsafe_allow_html=True,
