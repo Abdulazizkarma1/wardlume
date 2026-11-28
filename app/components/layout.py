@@ -100,14 +100,14 @@ def setup_page(title: str):
             font-size: 0.85rem;
             font-weight: 500;
         }
-        
+
         /* WardLume responsive mobile layout */
         @media screen and (max-width: 767px) {
 
             .block-container {
                 padding-left: 1rem !important;
                 padding-right: 1rem !important;
-                padding-top: 1rem !important;
+                padding-top: 3.5rem !important;
                 padding-bottom: 2rem !important;
             }
 
