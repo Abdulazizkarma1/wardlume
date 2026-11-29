@@ -87,8 +87,8 @@ Three principal analytical structures were developed:
 
 | Analytical structure | Dimensions | Purpose |
 |---|---|---|
-| Quarterly analysis | 5,936 rows × 38 columns | Healthcare performance and system context |
-| Annual analysis | 1,484 rows × 25 columns | Workforce indicators and system context |
+| Quarterly analysis | 5,936 rows × 42 columns | Healthcare performance and system context |
+| Annual analysis | 1,484 rows × 28 columns | Workforce indicators and system context |
 | WardLume integrated analysis | 5,936 rows × 45 columns | Combined healthcare performance and workforce indicators |
 
 Additional analytical structures were derived to support annual performance comparisons, pandemic-phase analysis, health system recovery, country-level comparisons and workforce and disease trend analysis.
@@ -235,7 +235,7 @@ Country averages were calculated across their respective health systems. The res
 
 ### 7.2 Nordic countries and Germany: post-2021 quarterly trends
 
-A separate quarterly analysis examined elective waiting-time trends in Denmark, Finland, Iceland, Norway, Sweden and Germany.
+A separate quarterly analysis examined elective waiting-time trends in Denmark, Finland, Norway, Sweden and Germany.
 
 The analysis covered 2022 Q1 to 2024 Q4 and calculated average waiting times by country, year and quarter.
 
@@ -362,12 +362,14 @@ The interpretation of regional comparisons also considers the uneven representat
 
 ## 11. Recovery Analysis
 
-Recovery analysis assessed changes in healthcare performance between the pre-pandemic baseline and the final observation year.
+Recovery analysis assessed changes in healthcare performance between the official pre-pandemic baseline and the final observation year.
 
-- **Baseline:** Average quarterly performance across 2018 Q1–2020 Q1, comprising nine quarters per health system.
-- **Comparison year:** 2024.
+- **Baseline:** Average performance across the nine pre-pandemic quarters, from 2018 Q1 to 2020 Q1 inclusive.
+- **Comparison year:** 2024, using the annual average of the four quarterly observations for each health system.
 
-The baseline uses nine quarterly observations per health system. The comparison uses the four-quarter average for 2024.
+The baseline was calculated directly from quarterly performance records classified as Pre-Pandemic in the supplied date dataset. Each of the 212 health systems contributed nine quarterly observations to the baseline calculation, giving 1,908 observations in total.
+
+The 2024 comparison values were obtained from annual health system performance averages. This allowed the analysis to compare each health system's average performance during the official pre-pandemic period with its average performance in 2024.
 
 The following indicators were assessed:
 
@@ -401,22 +403,33 @@ The recovery analysis produced the following average results across 212 health s
 
 The findings indicate that:
 
-- ICU occupancy was broadly stable relative to baseline, with a slight average improvement.
+- ICU occupancy showed a slight average improvement relative to the pre-pandemic baseline.
 - ED 4-hour performance deteriorated by an average of 12.03%.
 - Elective waiting times deteriorated by an average of 27.93%.
-- Overall healthcare strain deteriorated by an average of 24.11%.
-- All 212 health systems recorded negative Strain Index recovery.
+- The Healthcare Strain Index deteriorated by an average of 24.11%.
 
-The comparison of ICU occupancy and the composite Strain Index further demonstrated that ICU occupancy alone does not adequately represent overall healthcare system strain.
+The comparison of ICU occupancy and the composite Strain Index further demonstrates that ICU occupancy alone does not adequately represent overall healthcare system strain.
 
 Rwanda, for example, recorded a 3.31% improvement in ICU occupancy alongside a 32.03% deterioration in its Strain Index.
 
 The findings reinforce the importance of examining multiple dimensions of healthcare performance when assessing system recovery.
 
-These results describe changes and associations within the supplied dataset; they do not establish causal relationships.
+These results describe relative changes between the defined baseline and 2024. They do not establish causal relationships or demonstrate that the pandemic was the sole cause of the observed differences.
 
+**Aggregation and interpretation:** Recovery percentages
+are calculated at health-system level and then averaged
+without population weighting. The notebook's min-max
+Healthcare Strain Index differs from the application's
+operational Healthcare Strain Index. These results
+should not be treated as interchangeable with the
+application scorecard.
 
-**Aggregation and interpretation:** Recovery percentages are calculated at health-system level and then averaged without population weighting. The min-max Healthcare Strain Index used here differs from the application's operational Healthcare Strain Index. These results should not be treated as interchangeable with the application scorecard.
+The operational application uses population-weighted
+regional aggregation for country-level indicators.
+Differences between notebook and application results
+may therefore reflect aggregation methods, index
+construction and recovery definitions rather than
+calculation errors.
 
 ---
 
@@ -479,12 +492,54 @@ The principal integrated outputs include:
 | `annual_performance.csv` | Annual health system performance averages |
 | `recovery_analysis.csv` | Health system recovery results |
 | `country_recovery_summary.csv` | Country-level recovery summaries |
+| `phase_analysis.csv` | Health system pandemic-phase analysis |
+| `phase_summary.csv` | Aggregate pandemic-phase summaries |
+| `capacity_summary.csv` | Healthcare capacity summaries |
+| `waiting_2019_2021.csv` | Health system waiting-time comparisons |
+| `country_waiting_comparison.csv` | Country waiting-time comparisons |
+| `nordic_germany_quarterly.csv` | Nordic and German quarterly trends |
+| `uk_eu_waiting.csv` | UK and EU waiting-time comparisons |
+| `uk_eu_spending.csv` | UK and EU spending comparisons |
+| `uk_eu_waiting_weighted.csv` | Weighted waiting-time comparisons |
+| `annual_burnout.csv` | Annual workforce burnout trends |
+| `uk_eu_workforce.csv` | UK and EU workforce comparisons |
+| `disease_annual.csv` | Annual disease trend analysis |
 
 Additional derived outputs support pandemic-phase comparisons, country-level elective waiting-time analysis, Nordic and Germany quarterly trends, UK-EU comparisons, workforce analysis and disease trend visualisations.
 
 The five original source datasets remain in `data/raw/`. Derived analytical files and summaries are maintained in `data/processed/`.
 
 The final repository should contain the corresponding analytical outputs generated by the Python workflow. The exact list of exported files should be checked against the final contents of `data/processed/` before submission.
+
+---
+
+## 14.1 Analytical Reproducibility Validation
+
+The official analytical notebook from source commit
+`21a2aa1` was executed independently in an isolated
+Python 3.14.5 environment.
+
+Validation results:
+
+- All 70 notebook cells executed successfully.
+- Zero execution errors.
+- All 23 generated CSV datasets contained no missing values.
+- Five original source datasets passed SHA-256 verification.
+- Baseline coverage comprised 1,908 observations across
+  212 health systems and nine pre-pandemic quarters.
+- All 212 regional recovery records were numerically
+  equivalent to the independently reconciled results.
+- All 32 country recovery records matched exactly.
+- All 1,484 annual performance records were numerically
+  equivalent within the specified floating-point tolerance.
+
+The maximum absolute numerical difference across the
+three compared datasets was approximately 4.26e-14.
+
+These checks establish computational reproducibility
+and consistency for the compared datasets. They do not
+constitute clinical validation, external certification
+or evidence of real-world healthcare outcomes.
 
 ---
 
