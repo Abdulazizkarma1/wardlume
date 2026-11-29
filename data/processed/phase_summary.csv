@@ -1,0 +1,5 @@
+pandemic_phase,avg_icu_occupancy,avg_ed_4hr_performance,avg_elective_wait,avg_excess_mortality,avg_mortality,avg_length_of_stay,health_systems
+Acute Pandemic,81.81,77.43,15.16,22.5,9.11,7.35,212
+Post-Pandemic,72.15,70.28,12.24,10.32,8.62,7.32,212
+Pre-Pandemic,72.31,81.09,9.15,0.08,8.22,7.32,212
+Recovery,76.28,65.09,15.03,19.84,9.01,7.31,212
