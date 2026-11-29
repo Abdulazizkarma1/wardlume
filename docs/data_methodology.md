@@ -362,12 +362,14 @@ The interpretation of regional comparisons also considers the uneven representat
 
 ## 11. Recovery Analysis
 
-Recovery analysis assessed changes in healthcare performance between the pre-pandemic baseline and the final observation year.
+Recovery analysis assessed changes in healthcare performance between the official pre-pandemic baseline and the final observation year.
 
-- **Baseline:** Average performance across 2018 and 2019.
-- **Comparison year:** 2024.
+- **Baseline:** Average performance across the nine pre-pandemic quarters, from 2018 Q1 to 2020 Q1 inclusive.
+- **Comparison year:** 2024, using the annual average of the four quarterly observations for each health system.
 
-Quarterly performance indicators were aggregated into annual averages at health system level before comparison.
+The baseline was calculated directly from quarterly performance records classified as Pre-Pandemic in the supplied date dataset. Each of the 212 health systems contributed nine quarterly observations to the baseline calculation, giving 1,908 observations in total.
+
+The 2024 comparison values were obtained from annual health system performance averages. This allowed the analysis to compare each health system's average performance during the official pre-pandemic period with its average performance in 2024.
 
 The following indicators were assessed:
 
@@ -394,26 +396,25 @@ The recovery analysis produced the following average results across 212 health s
 
 | Indicator | Average recovery |
 |---|---|
-| ICU occupancy | +0.24% |
-| ED 4-hour performance | -12.12% |
-| Elective waiting time | -29.94% |
-| Healthcare Strain Index | -25.79% |
+| ICU occupancy | +0.72% |
+| ED 4-hour performance | -12.03% |
+| Elective waiting time | -27.93% |
+| Healthcare Strain Index | -24.11% |
 
 The findings indicate that:
 
-- ICU occupancy was broadly stable relative to baseline, with a slight average improvement.
-- ED 4-hour performance deteriorated by an average of 12.12%.
-- Elective waiting times deteriorated by an average of 29.94%.
-- Overall healthcare strain deteriorated by an average of 25.79%.
-- All 212 health systems recorded negative Strain Index recovery.
+- ICU occupancy showed a slight average improvement relative to the pre-pandemic baseline.
+- ED 4-hour performance deteriorated by an average of 12.03%.
+- Elective waiting times deteriorated by an average of 27.93%.
+- The Healthcare Strain Index deteriorated by an average of 24.11%.
 
-The comparison of ICU occupancy and the composite Strain Index further demonstrated that ICU occupancy alone does not adequately represent overall healthcare system strain.
+The comparison of ICU occupancy and the composite Strain Index further demonstrates that ICU occupancy alone does not adequately represent overall healthcare system strain.
 
-Rwanda, for example, recorded a 2.66% improvement in ICU occupancy alongside a 34.37% deterioration in its Strain Index.
+Rwanda, for example, recorded a 3.31% improvement in ICU occupancy alongside a 32.03% deterioration in its Strain Index.
 
 The findings reinforce the importance of examining multiple dimensions of healthcare performance when assessing system recovery.
 
-These results describe changes and associations within the supplied dataset; they do not establish causal relationships.
+These results describe relative changes between the defined baseline and 2024. They do not establish causal relationships or demonstrate that the pandemic was the sole cause of the observed differences.
 
 ---
 
