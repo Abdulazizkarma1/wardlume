@@ -364,10 +364,10 @@ The interpretation of regional comparisons also considers the uneven representat
 
 Recovery analysis assessed changes in healthcare performance between the pre-pandemic baseline and the final observation year.
 
-- **Baseline:** Average performance across 2018 and 2019.
+- **Baseline:** Average quarterly performance across 2018 Q1–2020 Q1, comprising nine quarters per health system.
 - **Comparison year:** 2024.
 
-Quarterly performance indicators were aggregated into annual averages at health system level before comparison.
+The baseline uses nine quarterly observations per health system. The comparison uses the four-quarter average for 2024.
 
 The following indicators were assessed:
 
@@ -394,26 +394,29 @@ The recovery analysis produced the following average results across 212 health s
 
 | Indicator | Average recovery |
 |---|---|
-| ICU occupancy | +0.24% |
-| ED 4-hour performance | -12.12% |
-| Elective waiting time | -29.94% |
-| Healthcare Strain Index | -25.79% |
+| ICU occupancy | +0.72% |
+| ED 4-hour performance | -12.03% |
+| Elective waiting time | -27.93% |
+| Healthcare Strain Index | -24.11% |
 
 The findings indicate that:
 
 - ICU occupancy was broadly stable relative to baseline, with a slight average improvement.
-- ED 4-hour performance deteriorated by an average of 12.12%.
-- Elective waiting times deteriorated by an average of 29.94%.
-- Overall healthcare strain deteriorated by an average of 25.79%.
+- ED 4-hour performance deteriorated by an average of 12.03%.
+- Elective waiting times deteriorated by an average of 27.93%.
+- Overall healthcare strain deteriorated by an average of 24.11%.
 - All 212 health systems recorded negative Strain Index recovery.
 
 The comparison of ICU occupancy and the composite Strain Index further demonstrated that ICU occupancy alone does not adequately represent overall healthcare system strain.
 
-Rwanda, for example, recorded a 2.66% improvement in ICU occupancy alongside a 34.37% deterioration in its Strain Index.
+Rwanda, for example, recorded a 3.31% improvement in ICU occupancy alongside a 32.03% deterioration in its Strain Index.
 
 The findings reinforce the importance of examining multiple dimensions of healthcare performance when assessing system recovery.
 
 These results describe changes and associations within the supplied dataset; they do not establish causal relationships.
+
+
+**Aggregation and interpretation:** Recovery percentages are calculated at health-system level and then averaged without population weighting. The min-max Healthcare Strain Index used here differs from the application's operational Healthcare Strain Index. These results should not be treated as interchangeable with the application scorecard.
 
 ---
 
