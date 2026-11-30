@@ -1,1 +1,5 @@
 data/raw/*.csv -text whitespace=cr-at-eol
+
+# Binary competition deliverables
+*.pdf binary
+*.pptx binary
